@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Pinpoint Booking System - Version 2
+Plugin Name: Pinpoint Booking System - Legacy version
 Version: 2.9.9.7.4
 Plugin URI: https://wordpress.org/plugins/booking-system/
 Description: Transform your WordPress website into a booking/reservation system. If you like this plugin, feel free to rate it five stars at <a href="https://wordpress.org/support/plugin/booking-system/reviews" target="_blank">Wordpress</a> in Reviews section. If you encounter any problems please contact us at <a href="https://pinpoint.world/contact">https://pinpoint.world/contact</a> so we can help you.

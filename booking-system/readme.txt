@@ -1,4 +1,4 @@
-=== Pinpoint Booking System - Version 2 ===
+=== Pinpoint Booking System - Legacy version ===
 Contributors: DOTonPAPER, PINPOINT.WORLD
 Donate link: https://pinpoint.world/wordpress-booking?utm_source=WordPress&utm_medium=Plugin%20FREE%20repository
 Tags: appointments, availability calendar, booking calendar, booking system, reservations
