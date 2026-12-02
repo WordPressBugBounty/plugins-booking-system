@@ -89,6 +89,11 @@ if (!class_exists('DOPBSPBackEndLanguage')){
             $value = $DOT->post('value');
             $current_backend_language = $this->get();
 
+            if (!preg_match('/^[a-zA-Z]+$/',
+                            $language)){
+                return false;
+            }
+
             $db_config = $DOPBSP->classes->database->db_config;
             $db_collation = $DOPBSP->classes->database->db_collation;
 

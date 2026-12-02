@@ -388,7 +388,8 @@ if (!class_exists('DOPBSPViewsBackEndReservation')){
 
             if ($id != 0){
                 $html[] = ' <div id="dopbsp-reservation-form-field-value-'.$reservation_id.'-'.$id.'" class="dopbsp-reservation-form-'.$reservation_id.' dopbsp-data-value">'.$value_display.'</div>';
-                $html[] = ' <input id="dopbsp-reservation-form-field-edit-'.$reservation_id.'-'.$id.'"  data-reservation-id="'.$reservation_id.'"  class="dopbsp-reservation-form-'.$reservation_id.'-edit dopbsp-reservation-form-edit dopbsp-hidden" value="'.$value.'" />';
+                $html[] = ' <input id="dopbsp-reservation-form-field-edit-'.$reservation_id.'-'.$id.'"  data-reservation-id="'.$reservation_id.'"  class="dopbsp-reservation-form-'.$reservation_id.'-edit dopbsp-reservation-form-edit dopbsp-hidden" value="'.$DOT->escape($value,
+                                                                                                                                                                                                                                                                             'attr').'" />';
             }
             else{
                 $html[] = ' <div class="dopbsp-data-value">'.$value.'</div>';

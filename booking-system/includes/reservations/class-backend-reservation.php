@@ -172,7 +172,8 @@ if (!class_exists('DOPBSPBackEndReservation')){
                 }
 
                 $days = array();
-                $query_insert_values = array();
+                $query_insert = array();
+                $query_insert_values = array($DOPBSP->tables->days);
 
                 // Default Availability
                 //phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -303,7 +304,15 @@ if (!class_exists('DOPBSPBackEndReservation')){
                                                           $calendar_id,
                                                           $day));
                             if ($wpdb->num_rows == 0){
-                                $query_insert_values[] = '(\''.$calendar_id.'_'.$day.'\', \''.$calendar_id.'\', \''.$day.'\', \''.$year.'\', \''.json_encode($day_data).'\', \''.$price_min.'\', \''.$price_max.'\')';
+                                $query_insert[] = '(\'%s\', \'%s\', \'%s\', \'%s\', \'%s\', \'%s\', \'%s\')';
+                                array_push($query_insert_values,
+                                           $calendar_id.'_'.$day,
+                                           $calendar_id,
+                                           $day,
+                                           $year,
+                                           json_encode($day_data),
+                                           $price_min,
+                                           $price_max);
                             }
                         }
                     }
@@ -431,16 +440,25 @@ if (!class_exists('DOPBSPBackEndReservation')){
                                                                           $calendar_id,
                                                                           $day));
                             if ($wpdb->num_rows == 0){
-                                $query_insert_values[] = '(\''.$calendar_id.'_'.$day.'\', \''.$calendar_id.'\', \''.$day.'\', \''.$year.'\', \''.json_encode($day_data).'\', \''.$price_min.'\', \''.$price_max.'\')';
+                                $query_insert[] = '(\'%s\', \'%s\', \'%s\', \'%s\', \'%s\', \'%s\', \'%s\')';
+                                array_push($query_insert_values,
+                                           $calendar_id.'_'.$day,
+                                           $calendar_id,
+                                           $day,
+                                           $year,
+                                           json_encode($day_data),
+                                           $price_min,
+                                           $price_max);
                             }
                         }
                     }
                 }
 
-                if (count($query_insert_values)>0){
+                if (count($query_insert)>0){
                     //phpcs:ignore WordPress.DB.DirectDatabaseQuery
-                    $wpdb->query('INSERT INTO '.$DOPBSP->tables->days.' (unique_key, calendar_id, day, year, data, price_min, price_max) VALUES '.implode(', ',
-                                                                                                                                                          $query_insert_values));
+                    $wpdb->query($wpdb->prepare('INSERT INTO %i (unique_key, calendar_id, day, year, data, price_min, price_max) VALUES '.implode(', ',
+                                                                                                                                                  $query_insert),
+                                                $query_insert_values));
                 }
 
                 $DOPBSP->classes->backend_calendar_schedule->clean();

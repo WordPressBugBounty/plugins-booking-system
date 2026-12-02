@@ -56,7 +56,9 @@ if (!class_exists('DOPBSPBackEndReservationForm')){
             $form = str_replace("'",
                                 '&#39;',
                                 $form);
-            $edited_form = json_decode($form);
+
+            $edited_form = $DOT->sanitize(json_decode($form));
+
             foreach ($edited_form as $field){
                 if ($field->is_email === 'true'){
                     $edited_email = $field->value;
@@ -65,7 +67,7 @@ if (!class_exists('DOPBSPBackEndReservationForm')){
 
             //phpcs:ignore WordPress.DB.DirectDatabaseQuery
             $wpdb->update($DOPBSP->tables->reservations,
-                          array('form'  => $form,
+                          array('form'  => json_encode($edited_form),
                                 'email' => $edited_email),
                           array('id' => $reservation_id));
 
